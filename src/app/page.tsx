@@ -1,0 +1,60 @@
+"use client";
+import { nanoid } from "nanoid";
+import { useEffect, useState } from "react";
+
+const ANIMALS = ["wolf", "hog", "bear", "shark", "weaven", "thor", "iron"];
+const STORAGE_KEY = "chat_username";
+
+const generateUsername = () => {
+    const word = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+    return `anonymous-${word}-${nanoid(5)}`;
+};
+
+export default function Home() {
+    const [username, setUsername] = useState<string>("");
+
+    useEffect(() => {
+        const main = () => {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                setUsername(stored);
+                return;
+            }
+            const generatedUsername = generateUsername();
+            localStorage.setItem(STORAGE_KEY, generatedUsername);
+            setUsername(generatedUsername);
+        };
+        main();
+    }, []);
+
+    return (
+        <main className="flex min-h-screen flex-col items-center justify-center p-4">
+          <div className="flex flex-col justify-center items-center space-y-1 p-7 ">
+            <p className="text-green-400 text-lg">
+             &gt;private_chat
+            </p>
+            <p className="text-sm text-zinc-600">A private, self destructuring chat room.</p>
+          </div>
+            <div className="w-full max-w-md space-y-4">
+                <div className="border border-zinc-800 bg-zinc-900/50 p-6 backdrop-blur ">
+                    <div className="space-y-5 ">
+                        <div className="space-y-2 ">
+                            <label className="flex items-center text-zinc-500">
+                                Your Identity
+                            </label>
+                            <div className="flex items-center gap-3">
+                                <div className="flex-1 bg-zinc-950 border border-zinc-800 p-3 text-sm text-zinc-500 font-mono">
+                                    {username}
+                                </div>
+                            </div>
+                        </div>
+
+                        <button className="w-full bg-zinc-100 text-black p-3 text-sm font-semibold hover:bg-zinc-50 transition-colors mt-2 cursor-pointer disabled:opacity-50">
+                            CREATE SECURE ROOM
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    );
+}
